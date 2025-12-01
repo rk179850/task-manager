@@ -1,0 +1,123 @@
+/* Reset and global styles */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f6f8;
+  color: #333;
+}
+
+/* Header */
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 1rem 0 2rem 0;
+  color: #1f2937;
+}
+
+/* Task board layout */
+.task-board {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  padding: 0 1rem;
+}
+
+/* Columns */
+.task-column {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 320px;      /* base width */
+  min-height: 400px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Column title */
+.task-column h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-transform: capitalize;
+  color: #111827;
+  text-align: center;
+}
+
+/* Task cards */
+.task-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;  /* allow text wrapping */
+  background: #f9fafb;
+  border-left: 6px solid #3b82f6;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  word-wrap: break-word;      /* break long words */
+  white-space: pre-wrap;      /* preserve line breaks if needed */
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Allow task card to grow in height */
+.task-card span {
+  display: block;
+  flex: 1 1 auto;   /* allow text to wrap and expand */
+}
+
+/* Hover effect */
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+/* Status colors */
+.task-card.todo { border-color: #3b82f6; }
+.task-card.in-progress { border-color: #f59e0b; }
+.task-card.done { border-color: #10b981; }
+
+/* Buttons */
+.task-card button,
+.add-task button {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+  white-space: nowrap;   /* buttons don't wrap text */
+}
+
+.task-card button:hover,
+.add-task button:hover {
+  background: #2563eb;
+}
+
+/* Delete button */
+.task-card .delete-btn {
+  background: #ef4444;
+}
+
+.task-card .delete-btn:hover {
+  background: #b91c1c;
+}
+
+/* Add task input */
+.add-task {
+  display: flex;
+  margin-top: 1rem;
+  gap: 0.75rem;
+}
+
+.add-task input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  word-wrap: break-word;      /* wrap text inside input */
+}
